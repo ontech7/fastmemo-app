@@ -23,7 +23,10 @@ export interface Webhooks {
 export interface VoiceRecognitionSettings {
   enabled: boolean;
   interimResults: boolean;
+  /** On: the person stops the dictation. Off: a pause of `silenceSeconds` stops it. */
   continuous: boolean;
+  /** Missing in settings saved before it existed: read it with `silenceSecondsOf()` (`@/utils/dictation`). */
+  silenceSeconds?: number;
   language: string;
 }
 

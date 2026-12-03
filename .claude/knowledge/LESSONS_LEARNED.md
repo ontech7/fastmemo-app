@@ -2630,6 +2630,42 @@ pick up the fix); any asset attached by hand must be invisible to the release gu
 
 ---
 
+### LL-100: The dictation's microphone closed before the person could speak (Samsung)
+
+**Date:** 2026-12-03  
+**Severity:** High (dictation unusable on the phones where it happens)  
+**Category:** Platform  
+**What happened:** a report from a Galaxy A53 (Android 16, 4.1.0, French): "the microphone doesn't stay on long enough
+for me to speak". Not reproduced (no Samsung at hand).  
+**Root cause:** the dictation left two decisions to the phone. (1) The engine: `expo-speech-recognition` uses the
+default recognition service, which on many Samsung phones is Samsung's own; the continuous session (Android 13+:
+`EXTRA_AUDIO_SOURCE` + `EXTRA_SEGMENTED_SESSION`) is surely honoured only by Google's. (2) The end: any `end` (a pause,
+silence before the first word, an error) only turned `listening` off, so the sheet showed "Paused" and the person had
+to tap again. With "Manual stop" off the engine ended at its own first pause, ~1-2 s. The `EXTRA_SPEECH_INPUT_*SILENCE*`
+extras are hints an engine may ignore, so they can't make a pause setting.  
+**Fix:** `src/utils/dictation.ts` (pure, `scripts/dictation.test.mjs`) decides, `VoiceRecognitionButton` carries out.
+`engineLadder` tries a Google service when the default is another engine and one is installed (the manifest's
+`<queries>` for `android.speech.RecognitionService`, from the plugin since 2.4.2, already makes every service visible: no
+build needed), then the default continuous, then the default one sentence at a time. `afterSessionEnd` starts the
+engine again after an end nobody asked for; a session that fails at once having heard nothing moves to the next
+configuration, after one more try (3 when the engine already worked in this dictation: it is only busy), 1 s later. The chosen Google service is left for the default when two sessions in a row heard nothing before the first
+word (it may ignore the microphone it is given); the default itself is never left for silence. It stops on the microphone
+permission or after the idle limit. A session started while a stopped one may still speak is this one's only after its
+`audiostart` (or 1.5 s): a result, error or end arriving before it is the older session's (dropped when a new dictation
+began); an end with no session running (another note's button, a second end) changes nothing. A resume right after a stop waits for the stopped session's last words
+(1.5 s at most). Insert and the AI take the words heard but not yet confirmed, even when "Real-time transcription" hides
+them. The pause that ends a dictation is timed in JS on the words arriving ("Stop after a pause": 2/3/5/10 s, default 3, never less than 15 s before the first word); the
+engine always sends interim results, the setting only hides them, and an engine that sends none holds the pause between
+`speechstart` and `speechend` (20 s more at most: a noise can start "speech"). Leaving the app stops the dictation; Chinese
+("zh-CH", saved by the settings) reaches the engine as zh-CN.  
+**Rule:** the dictation, not the phone's engine, decides when it ends: an end the person didn't ask for starts the
+engine again; an engine that fails before it ever worked (or a chosen service that hears nothing) is replaced, never
+retried identically; and only the running session's own events count.
+
+**Tracking issue:** (not filed; captured here) **Status:** Open (not yet tried on a device; a Samsung is the real test)
+
+---
+
 ## Template for New Entries
 
 Copy this template when adding a new lesson:

@@ -293,6 +293,8 @@ src/
     ui.ts              # yieldToUI() — let the spinner paint a frame before a synchronous freeze
     changelog.ts       # changelogLines: a version's text as lines, a short "Lead:" read first (ChangelogBullets)
     toast.ts           # Platform-split toast notifications
+    dictation.ts       # How a dictation keeps the microphone open: engineLadder (Google first when the default is
+                       # another engine), afterSessionEnd (start again / next engine / stop), the pause setting (LL-100)
     webhook.ts         # Webhook dispatcher (sends through @/libs/net)
     export.ts          # PDF/text export, file sharing, an image's share (phone) / save (web, desktop)
     dataUrl.ts         # An image's data: URL -> MIME type, base64, file extension

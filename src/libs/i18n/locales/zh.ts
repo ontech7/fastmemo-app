@@ -806,6 +806,10 @@ const zh = {
     enabled: "已启用",
     interimResults: "实时转录",
     continuous: "手动停止",
+    silence: "停顿后停止",
+    silence_hint: "静音多久后结束听写",
+    silence_value: "{{count}} 秒",
+    not_available: "此设备不支持语音识别",
     language: "语言",
     language_default: "默认（系统）",
     dictation: {

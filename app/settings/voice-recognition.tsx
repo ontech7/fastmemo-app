@@ -7,6 +7,7 @@ import BackButton from "@/components/buttons/BackButton";
 import SafeAreaView from "@/components/SafeAreaView";
 import AppBackground from "@/components/ui/AppBackground";
 import { selectorVoiceRecognition, setVoiceRecognition } from "@/slicers/settingsSlice";
+import { nextSilenceSeconds, silenceSecondsOf } from "@/utils/dictation";
 
 import { CONTENT_COLUMN } from "@/constants/layout";
 import { BORDER, COLOR, FONT, FONTSIZE, GLASS, PADDING_MARGIN } from "@/constants/styles";
@@ -18,7 +19,7 @@ export default function VoiceRecognitionScreen() {
 
   const allValues = useSelector(selectorVoiceRecognition);
 
-  const setValue = async (key: string, value: boolean | string) => {
+  const setValue = async (key: string, value: boolean | string | number) => {
     dispatch(
       setVoiceRecognition({
         ...allValues,
@@ -26,6 +27,8 @@ export default function VoiceRecognitionScreen() {
       })
     );
   };
+
+  const silenceSeconds = silenceSecondsOf(allValues.silenceSeconds);
 
   const languageName =
     allValues.language !== "system"
@@ -132,6 +135,25 @@ export default function VoiceRecognitionScreen() {
               />
             </View>
 
+            {!allValues.continuous && (
+              <TouchableOpacity
+                activeOpacity={0.7}
+                style={styles.sectionItemList}
+                onPress={() => setValue("silenceSeconds", nextSilenceSeconds(silenceSeconds))}
+                accessibilityRole="button"
+                accessibilityLabel={`${t("voicerecognition.silence")}: ${t("voicerecognition.silence_value", { count: silenceSeconds })}`}
+              >
+                <View style={styles.sectionItemList_body}>
+                  <Text style={styles.sectionItemList_title}>{t("voicerecognition.silence")}</Text>
+                  <Text style={styles.sectionItemList_hint}>{t("voicerecognition.silence_hint")}</Text>
+                </View>
+
+                <Text style={styles.sectionItemList_text}>
+                  {t("voicerecognition.silence_value", { count: silenceSeconds })}
+                </Text>
+              </TouchableOpacity>
+            )}
+
             <TouchableOpacity
               activeOpacity={0.7}
               style={[styles.sectionItemList, styles.sectionItemList_last]}
@@ -202,6 +224,16 @@ const styles = StyleSheet.create({
     color: COLOR.textPrimary,
     fontFamily: FONT.regular,
     fontSize: FONTSIZE.paragraph,
+  },
+  sectionItemList_body: {
+    flexShrink: 1,
+    marginRight: PADDING_MARGIN.md,
+  },
+  sectionItemList_hint: {
+    marginTop: PADDING_MARGIN.xs,
+    color: COLOR.textSecondary,
+    fontFamily: FONT.regular,
+    fontSize: FONTSIZE.small,
   },
   sectionItemList_text: {
     color: COLOR.textSecondary,

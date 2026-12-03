@@ -830,6 +830,10 @@ const de = {
     enabled: "Aktiviert",
     interimResults: "Echtzeit-Transkription",
     continuous: "Manueller Stopp",
+    silence: "Nach einer Pause stoppen",
+    silence_hint: "Wie viel Stille das Diktat beendet",
+    silence_value: "{{count}} s",
+    not_available: "Spracherkennung ist auf diesem Gerät nicht verfügbar",
     language: "Sprache",
     language_default: "Standard (System)",
     dictation: {

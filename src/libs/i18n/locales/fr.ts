@@ -832,6 +832,10 @@ const fr = {
     enabled: "Activé",
     interimResults: "Transcription en temps réel",
     continuous: "Arrêt manuel",
+    silence: "Arrêt après une pause",
+    silence_hint: "Durée de silence qui termine la dictée",
+    silence_value: "{{count}} s",
+    not_available: "La reconnaissance vocale n'est pas disponible sur cet appareil",
     language: "Langue",
     language_default: "Par défaut (système)",
     dictation: {

@@ -827,6 +827,10 @@ const it = {
     enabled: "Abilitato",
     interimResults: "Trascrizione in tempo reale",
     continuous: "Interruzione manuale",
+    silence: "Fermati dopo una pausa",
+    silence_hint: "Quanto silenzio chiude la dettatura",
+    silence_value: "{{count}} s",
+    not_available: "Il riconoscimento vocale non è disponibile su questo dispositivo",
     language: "Lingua",
     language_default: "Predefinita (sistema)",
     dictation: {

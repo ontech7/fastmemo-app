@@ -821,6 +821,10 @@ const ja = {
     enabled: "有効",
     interimResults: "リアルタイム文字起こし",
     continuous: "手動停止",
+    silence: "間があいたら停止",
+    silence_hint: "どのくらい無音が続くと音声入力を終えるか",
+    silence_value: "{{count}} 秒",
+    not_available: "この端末では音声認識を利用できません",
     language: "言語",
     language_default: "デフォルト（システム）",
     dictation: {

@@ -822,6 +822,10 @@ const en = {
     enabled: "Enabled",
     interimResults: "Real-time transcription",
     continuous: "Manual stop",
+    silence: "Stop after a pause",
+    silence_hint: "How much silence ends the dictation",
+    silence_value: "{{count}} s",
+    not_available: "Voice recognition isn't available on this device",
     language: "Language",
     language_default: "Default (system)",
     dictation: {
